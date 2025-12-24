@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="fa" dir="rtl" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>چشم کارگردان</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #883cf4 0%, #5e22b3 100%);
+        }
+        
+        .flip-card {
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 24px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .flip-card-front {
+            color: white;
+        }
+        
+        .flip-card-back {
+            background: white;
+            transform: rotateY(180deg);
+            overflow-y: auto;
+            justify-content: flex-start;
+            align-items: flex-start;
+            text-align: right;
+        }
+        
+        .try-box {
+            background: linear-gradient(135deg, rgba(136, 60, 244, 0.1) 0%, rgba(94, 34, 179, 0.1) 100%);
+            border-right: 4px solid #883cf4;
+            padding: 1rem;
+            border-radius: 12px;
+            margin-top: 1rem;
+        }
+        
+        .quiz-option {
+            transition: all 0.3s ease;
+        }
+        
+        .quiz-option:hover {
+            transform: translateX(-5px);
+        }
+        
+        .quiz-option.correct {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.2) 0%, rgba(22, 163, 74, 0.2) 100%);
+            border-color: #22c55e;
+        }
+        
+        .quiz-option.incorrect {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.2) 0%, rgba(220, 38, 38, 0.2) 100%);
+            border-color: #ef4444;
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full w-full overflow-auto" style="background-color: #f3f3f3;">
+  <div class="w-full min-h-full"><!-- Landing Page -->
+   <div id="landing-page" class="w-full min-h-full flex flex-col items-center justify-center p-6">
+    <div class="glassmorphism rounded-3xl p-8 max-w-md w-full text-center shadow-2xl">
+     <div class="gradient-bg rounded-full w-24 h-24 mx-auto mb-6 flex items-center justify-center"><i class="fas fa-video text-white text-4xl"></i>
+     </div>
+     <h1 id="main-title" class="text-4xl font-bold mb-3" style="color: #5e22b3;">چشم کارگردان</h1>
+     <p id="subtitle" class="text-lg mb-6 text-gray-700">مهندسی حرکت، لنزها و ترکیب‌بندی - جلسه سوم</p><button id="flashcard-btn" class="w-full gradient-bg text-white py-4 px-6 rounded-2xl font-semibold mb-4 shadow-lg hover:shadow-xl transition-all transform hover:scale-105"> <i class="fas fa-layer-group ml-2"></i> <span id="flashcard-button-text">فلش‌کارت‌ها</span> </button> <button id="quiz-btn" class="w-full bg-white text-purple-700 py-4 px-6 rounded-2xl font-semibold shadow-lg hover:shadow-xl transition-all transform hover:scale-105 border-2 border-purple-300"> <i class="fas fa-brain ml-2"></i> <span id="quiz-button-text">آزمون سخت</span> </button>
+     <div class="mt-8 pt-6 border-t border-gray-300">
+      <div class="flex justify-center items-center gap-6"><a href="https://www.instagram.com/kazheeart/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-gray-700 hover:text-purple-600 transition-colors"> <i class="fab fa-instagram text-2xl"></i> <span class="text-sm font-medium">@kazheeart</span> </a> <a href="https://t.me/kazheeart" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-gray-700 hover:text-purple-600 transition-colors"> <i class="fab fa-telegram text-2xl"></i> <span class="text-sm font-medium">@kazheeart</span> </a>
+      </div>
+     </div>
+    </div>
+   </div><!-- Flashcards Page -->
+   <div id="flashcards-page" class="w-full min-h-full p-6 hidden">
+    <div class="max-w-4xl mx-auto">
+     <div class="flex justify-between items-center mb-6"><button id="back-from-flashcards" class="glassmorphism px-4 py-2 rounded-xl text-purple-700 font-semibold"> <i class="fas fa-arrow-right ml-2"></i> بازگشت </button>
+      <h2 class="text-2xl font-bold text-purple-700">فلش‌کارت‌ها</h2>
+     </div>
+     <div id="flashcard-container" class="grid grid-cols-1 md:grid-cols-2 gap-6"><!-- Flashcards will be generated here -->
+     </div>
+     <div class="text-center mt-8 glassmorphism rounded-2xl p-4">
+      <p class="text-sm font-medium text-gray-700 mb-3">kazheeart</p>
+      <div class="flex justify-center items-center gap-6"><a href="https://www.instagram.com/kazheeart/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-gray-700 hover:text-purple-600 transition-colors"> <i class="fab fa-instagram text-xl"></i> <span class="text-sm font-medium">@kazheeart</span> </a> <a href="https://t.me/kazheeart" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-gray-700 hover:text-purple-600 transition-colors"> <i class="fab fa-telegram text-xl"></i> <span class="text-sm font-medium">@kazheeart</span> </a>
+      </div>
+     </div>
+    </div>
+   </div><!-- Quiz Page -->
+   <div id="quiz-page" class="w-full min-h-full p-6 hidden">
+    <div class="max-w-2xl mx-auto">
+     <div class="flex justify-between items-center mb-6"><button id="back-from-quiz" class="glassmorphism px-4 py-2 rounded-xl text-purple-700 font-semibold"> <i class="fas fa-arrow-right ml-2"></i> بازگشت </button>
+      <h2 class="text-2xl font-bold text-purple-700">آزمون سخت</h2>
+     </div>
+     <div id="quiz-container" class="glassmorphism rounded-3xl p-6 mb-6">
+      <div class="mb-4 flex justify-between items-center"><span id="quiz-progress" class="text-sm font-semibold text-purple-700">سوال 1 از 20</span> <span id="quiz-score" class="text-sm font-semibold text-purple-700">امتیاز: 0</span>
+      </div>
+      <h3 id="quiz-question" class="text-xl font-bold mb-6 text-gray-800"></h3>
+      <div id="quiz-options" class="space-y-3"><!-- Options will be generated here -->
+      </div><button id="next-question" class="w-full gradient-bg text-white py-3 px-6 rounded-xl font-semibold mt-6 hidden"> سوال بعدی <i class="fas fa-arrow-left mr-2"></i> </button>
+     </div>
+     <div id="quiz-result" class="glassmorphism rounded-3xl p-8 text-center hidden">
+      <div class="gradient-bg rounded-full w-20 h-20 mx-auto mb-4 flex items-center justify-center"><i class="fas fa-trophy text-white text-3xl"></i>
+      </div>
+      <h3 class="text-2xl font-bold mb-3 text-purple-700">آزمون تمام شد!</h3>
+      <p id="final-score" class="text-4xl font-bold mb-4 text-purple-600"></p>
+      <p class="text-gray-600 mb-6">از 20 سوال</p><button id="restart-quiz" class="gradient-bg text-white py-3 px-8 rounded-xl font-semibold"> <i class="fas fa-redo ml-2"></i> شروع دوباره </button>
+     </div>
+     <div class="text-center mt-6 glassmorphism rounded-2xl p-4">
+      <p class="text-sm font-medium text-gray-700 mb-3">kazheeart</p>
+      <div class="flex justify-center items-center gap-6"><a href="https://www.instagram.com/kazheeart/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-gray-700 hover:text-purple-600 transition-colors"> <i class="fab fa-instagram text-xl"></i> <span class="text-sm font-medium">@kazheeart</span> </a> <a href="https://t.me/kazheeart" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-gray-700 hover:text-purple-600 transition-colors"> <i class="fab fa-telegram text-xl"></i> <span class="text-sm font-medium">@kazheeart</span> </a>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+        const defaultConfig = {
+            main_title: "چشم کارگردان",
+            subtitle: "مهندسی حرکت، لنزها و ترکیب‌بندی - جلسه سوم",
+            flashcard_button: "فلش‌کارت‌ها",
+            quiz_button: "آزمون سخت",
+            primary_color: "#883cf4",
+            secondary_color: "#5e22b3",
+            background_color: "#f3f3f3",
+            text_color: "#374151",
+            surface_color: "#ffffff"
+        };
+
+        const flashcardsData = [
+            {
+                id: 1,
+                title: "Panning Shot",
+                faTitle: "تکنیک پَن (Panning Shot)",
+                icon: "fa-running",
+                keywords: "Panning shot, Motion blur background, Speed lines",
+                text: "سوژه کاملاً واضح است اما پس‌زمینه با خطوط کشیده و محو حس سرعت را القا می‌کند.",
+                psych: "نمایش سرعت افقی (ماشین، حیوان در حال دویدن).",
+                prompt: "یوزپلنگ در حال دویدن سریع، عکاسی با تکنیک پَن، سوژه کاملاً واضح و شفاف، پس‌زمینه محو با خطوط کشیده.",
+                gradient: "linear-gradient(135deg, #883cf4 0%, #7c3aed 50%, #6b21a8 100%)"
+            },
+            {
+                id: 2,
+                title: "Freeze Frame",
+                faTitle: "فریز فریم (Freeze Frame)",
+                icon: "fa-snowflake",
+                keywords: "Action shot, Freeze frame, High shutter speed, Suspended in air",
+                text: "زمان در اوج یک لحظه سریع منجمد شده. تمام ذرات معلق در هوا واضح هستند.",
+                psych: "تعلیق در زمان. مناسب صحنه‌های اکشن، ورزشی و انفجاری.",
+                prompt: "رقصنده مرد در حال اجرای حرکت آکروباتیک میان آب، لحظه‌ای منجمد شده با سرعت شاتر بالا، تمام قطرات آب و جزئیات معلق در هوا.",
+                gradient: "linear-gradient(135deg, #9d4edd 0%, #8b5cf6 50%, #7c3aed 100%)"
+            },
+            {
+                id: 3,
+                title: "Zoom Burst",
+                faTitle: "زوم انفجاری (Zoom Burst)",
+                icon: "fa-bolt",
+                keywords: "Zoom burst, Radial blur, Warp speed effect",
+                text: "خطوط تاری که از مرکز تصویر به بیرون کشیده می‌شوند (Radial Blur).",
+                psych: "ایجاد حس شوک، سرعت فراصوت یا تمرکز شدید روی یک چهره.",
+                prompt: "پرتره کلوزآپ از چهره، تکنیک زوم انفجاری، با خطوط تاری شعاعی کشیده شده از مرکز به بیرون برای القای حس شوک.",
+                gradient: "linear-gradient(135deg, #883cf4 0%, #7c3aed 50%, #6b21a8 100%)"
+            },
+            {
+                id: 4,
+                title: "Wide vs Telephoto",
+                faTitle: "واید در برابر تله‌فوتو",
+                icon: "fa-camera-retro",
+                keywords: "Wide angle lens, Telephoto lens, Compression, Bokeh",
+                text: "لنز واید شما را در صحنه غرق می‌کند؛ لنز تله سوژه را جدا و پس‌زمینه را فشرده می‌کند.",
+                psych: "واید: عمق و غرق شدن / تله‌فوتو: جدایی و فشردگی.",
+                prompt: "(تله‌فوتو): مرد جوان ایستاده در خیابان، کادری بسته با پس‌زمینه فشرده و تار (بوکه) که سوژه را کاملاً جدا کرده است.",
+                gradient: "linear-gradient(135deg, #9d4edd 0%, #8b5cf6 50%, #7c3aed 100%)"
+            },
+            {
+                id: 5,
+                title: "Fisheye Lens",
+                faTitle: "لنز چشم‌ماهی (Fisheye)",
+                icon: "fa-globe",
+                keywords: "Fisheye lens, Ultra-wide, Distortion, 180-degree view",
+                text: "لنز کروی با زاویه دید بسیار باز و اعوجاج در لبه‌ها.",
+                psych: "خلق دنیاهای سورئال و فانتزی. خم کردن قوانین فیزیک.",
+                prompt: "نمای بالا از یک تقاطع شلوغ شهری، عکاسی با لنز چشم‌ماهی، ساختمان‌ها و مردم به صورت کروی و خمیده.",
+                gradient: "linear-gradient(135deg, #883cf4 0%, #7c3aed 50%, #6b21a8 100%)"
+            },
+            {
+                id: 6,
+                title: "Tilt-Shift",
+                faTitle: "تیلت-شیفت (Tilt-Shift)",
+                icon: "fa-chess-board",
+                keywords: "Tilt-shift, Miniature effect, Toy world, Selective focus",
+                text: "تکنیک تغییر فوکوس که واقعیت را شبیه ماکت و اسباب‌بازی نشان می‌دهد.",
+                psych: "تبدیل جهان به دنیای مینیاتوری و بامزه.",
+                prompt: "یک تقاطع شلوغ شهری از دید ناظر زمینی، لنز تیلت-شیفت، خط فوکوس باریک که ماشین‌ها را شبیه ماکت مینیاتوری نشان می‌دهد.",
+                gradient: "linear-gradient(135deg, #9d4edd 0%, #8b5cf6 50%, #7c3aed 100%)"
+            },
+            {
+                id: 7,
+                title: "Shallow Depth of Field",
+                faTitle: "عمق میدان کم (Shallow)",
+                icon: "fa-portrait",
+                keywords: "Shallow depth of field, Blurred background, Bokeh, Subject separation",
+                text: "فقط سوژه واضح است و پس‌زمینه کاملاً تار (Blur/Bokeh) شده است.",
+                psych: "هدایت چشم فقط به سمت سوژه. حذف مزاحمت‌های پس‌زمینه. ایجاد صمیمیت و جداسازی.",
+                prompt: "زن ایستاده در دشت گل، عکاسی با عمق میدان کم (Shallow)، فوکوس فقط روی چهره شفاف است و پس‌زمینه (کوه‌ها و منظره) کاملاً محو (بوکه) شده تا سوژه از محیط جدا شود.",
+                gradient: "linear-gradient(135deg, #883cf4 0%, #7c3aed 50%, #6b21a8 100%)"
+            },
+            {
+                id: 8,
+                title: "Deep Depth of Field",
+                faTitle: "عمق میدان زیاد (Deep)",
+                icon: "fa-mountain",
+                keywords: "Deep depth of field, Everything in focus, Environmental storytelling",
+                text: "تمام جزئیات از پیش‌زمینه تا کوه‌های دوردست کاملاً واضح و شفاف هستند.",
+                psych: "داستان‌گویی با محیط. سوژه بخشی از یک دنیای بزرگتر است. هیچ رازی پنهان نیست.",
+                prompt: "زن ایستاده در دشت گل، عکاسی با عمق میدان زیاد (Deep)، تمام جزئیات از گل‌های پیش‌زمینه تا کوه‌های دوردست کاملاً واضح و شفاف هستند تا محیط هم بخشی از داستان باشد.",
+                gradient: "linear-gradient(135deg, #9d4edd 0%, #8b5cf6 50%, #7c3aed 100%)"
+            },
+            {
+                id: 9,
+                title: "Rule of Thirds",
+                faTitle: "قانون یک‌سوم",
+                icon: "fa-th",
+                keywords: "Rule of thirds, Composition grid, Visual balance, Dynamic framing",
+                text: "قرار دادن سوژه روی خطوط تقاطع یک جدول ۳در۳ (نه در مرکز).",
+                psych: "ایجاد «تعادل بصری» و پویایی. چشم در کادر گردش می‌کند. طبیعی‌تر از کادربندی مرکزی است.",
+                prompt: "تصویر پرتره سینمایی از یک زن در نور غروب، ترکیب‌بندی دقیقاً بر اساس قانون یک‌سوم (Rule of Thirds)، سوژه روی خط تقاطع عمودی سمت راست قرار گرفته و نگاهش به سمت فضای خالی سمت چپ است.",
+                gradient: "linear-gradient(135deg, #883cf4 0%, #7c3aed 50%, #6b21a8 100%)"
+            },
+            {
+                id: 10,
+                title: "Symmetry",
+                faTitle: "تقارن (وس اندرسونی)",
+                icon: "fa-balance-scale",
+                keywords: "Symmetry, Center framing, Wes Anderson style, Perfect balance",
+                text: "سوژه دقیقاً در مرکز و همه اجزای چپ و راست تصویر قرینه هستند.",
+                psych: "نظم مطلق. استایل «وس اندرسون». حس مصنوعی بودن، کمال‌گرایی یا فانتزی.",
+                prompt: "نمای روبرو از ورودی یک قصر با معماری وس اندرسونی، استفاده از کادربندی مرکزی، سوژه دقیقاً در وسط و همه اجزای چپ و راست تصویر کاملاً قرینه و متقارن هستند.",
+                gradient: "linear-gradient(135deg, #9d4edd 0%, #8b5cf6 50%, #7c3aed 100%)"
+            },
+            {
+                id: 11,
+                title: "Rule of Odds",
+                faTitle: "قانون فرد",
+                icon: "fa-cubes",
+                keywords: "Rule of odds, Odd numbers, Triangular arrangement, Visual interest",
+                text: "استفاده از تعداد فرد (مثلاً ۳ یا ۵) برای سوژه‌ها به جای زوج.",
+                psych: "جلوگیری از یکنواختی. ذهن ناخودآگاه دسته‌های فرد را جذاب‌تر و پویاتر می‌بیند.",
+                prompt: "تصویر طبیعت بی جان (Still life) از میوه‌ها، استفاده از قانون اعداد فرد، قرار دادن گروه سه تایی گلابی در قاب، چیدمان مثلثی برای جلوگیری از یکنواختی.",
+                gradient: "linear-gradient(135deg, #883cf4 0%, #7c3aed 50%, #6b21a8 100%)"
+            },
+            {
+                id: 12,
+                title: "Leading Lines",
+                faTitle: "خطوط هدایت‌گر",
+                icon: "fa-road",
+                keywords: "Leading lines, Visual pathways, Depth, Perspective",
+                text: "استفاده از خطوط محیط (جاده، نرده) برای هدایت چشم بیننده به سمت سوژه.",
+                psych: "کنترل چشمان مخاطب. ایجاد عمق و پرسپکتیو قوی. سفری به درون قاب.",
+                prompt: "نمای زاویه پایین از یک اسکله چوبی قدیمی که تا عمق یک دریاچه آرام کشیده شده، ردیف تخته‌چوب‌های کف اسکله به طور طبیعی یک مسیر بصری قوی می‌سازند که ناخودآگاه نگاه بیننده را به سمت یک قایق کوچک و تنها در انتهای تصویر هدایت می‌کند.",
+                gradient: "linear-gradient(135deg, #9d4edd 0%, #8b5cf6 50%, #7c3aed 100%)"
+            },
+            {
+                id: 13,
+                title: "Frame within Frame",
+                faTitle: "قاب در قاب",
+                icon: "fa-square-full",
+                keywords: "Frame within frame, Natural framing, Voyeurism, Focus",
+                text: "دیدن سوژه از داخل یک قاب دیگر (پنجره، در، غار).",
+                psych: "تمرکز لیزری روی سوژه. حس «دزدکی نگاه کردن» (Voyeurism) یا حفاظت.",
+                prompt: "منظره یک کوهستان برفی که از داخل چادر مسافرتی دیده می‌شود، استفاده از دهانه‌ی باز چادر به عنوان تکنیک قاب در قاب، تا بیننده احساس کند دارد دزدکی به منظره نگاه می‌کند.",
+                gradient: "linear-gradient(135deg, #883cf4 0%, #7c3aed 50%, #6b21a8 100%)"
+            },
+            {
+                id: 14,
+                title: "Layering",
+                faTitle: "لایه‌بندی",
+                icon: "fa-layer-group",
+                keywords: "Layering, Foreground-midground-background, Cinematic depth",
+                text: "داشتن سه سطح: پیش‌زمینه (تار)، میان‌زمینه (سوژه)، و پس‌زمینه.",
+                psych: "ایجاد «عمق میدان سینمایی». تصویر تخت نیست و بعد دارد.",
+                prompt: "عکاسی کوهستان با رعایت تکنیک Layering: گل‌های وحشی فلو و تار در پیش‌زمینه (Blurred Foreground)، کوهنورد واضح در میان‌زمینه، و کوه‌های مه‌آلود در پس‌زمینه برای ایجاد عمق میدان سینمایی.",
+                gradient: "linear-gradient(135deg, #9d4edd 0%, #8b5cf6 50%, #7c3aed 100%)"
+            },
+            {
+                id: 15,
+                title: "Negative Space",
+                faTitle: "فضای منفی",
+                icon: "fa-ghost",
+                keywords: "Negative space, Minimalism, Isolation, Breathing room",
+                text: "سوژه کوچک است و ۹۰٪ کادر خالی (آسمان، دیوار یا آب) است.",
+                psych: "حس «انزوا»، «سکوت»، «مینیمالیسم» و تنهایی. نفس کشیدن چشم.",
+                prompt: "یک قایق چوبی کوچک و تنها در وسط اقیانوس آرام، استفاده حداکثری از فضای منفی، ۹۰ درصد کادر را آب و آسمان یکدست پر کرده تا حس انزوا و سکوت منتقل شود، سبک مینیمالیست.",
+                gradient: "linear-gradient(135deg, #883cf4 0%, #7c3aed 50%, #6b21a8 100%)"
+            }
+        ];
+
+        const allQuizQuestions = [
+            { question: "کدام تکنیک سوژه را واضح نگه می‌دارد اما پس‌زمینه را با خطوط افقی محو می‌کند؟", correct: 0, options: ["Panning Shot", "Zoom Burst", "Freeze Frame", "Tilt-Shift"] },
+            { question: "تفاوت اصلی بین Panning و Zoom Burst در چیست؟", correct: 1, options: ["هر دو یکسان هستند", "Panning خطوط افقی دارد، Zoom Burst خطوط شعاعی از مرکز", "Panning برای پرتره است، Zoom Burst برای منظره", "Panning نیاز به سه‌پایه ندارد"] },
+            { question: "کدام تکنیک زمان را در اوج یک لحظه منجمد می‌کند و تمام ذرات معلق در هوا واضح هستند؟", correct: 2, options: ["Panning", "Zoom Burst", "Freeze Frame", "Motion Blur"] },
+            { question: "چه تکنیکی حس شوک، سرعت فراصوت یا تمرکز شدید را با خطوط شعاعی القا می‌کند؟", correct: 1, options: ["Panning Shot", "Zoom Burst", "Fisheye", "Tilt-Shift"] },
+            { question: "تفاوت روان‌شناختی بین لنز Wide و Telephoto چیست؟", correct: 1, options: ["هیچ تفاوتی ندارند", "Wide: غرق شدن در محیط / Telephoto: جداسازی و فشردگی پس‌زمینه", "Wide برای شب، Telephoto برای روز", "Wide ارزان‌تر است"] },
+            { question: "کدام لنز پس‌زمینه را فشرده (Compressed) و با بوکه زیاد نشان می‌دهد؟", correct: 2, options: ["Wide Angle", "Fisheye", "Telephoto", "Standard 50mm"] },
+            { question: "لنز Fisheye چه حس روان‌شناختی ایجاد می‌کند؟", correct: 1, options: ["واقع‌گرایی مطلق", "دنیاهای سورئال و فانتزی، خم کردن قوانین فیزیک", "صداقت و مستندسازی", "مینیمالیسم"] },
+            { question: "تکنیک Tilt-Shift دنیای واقعی را شبیه چه چیزی نشان می‌دهد؟", correct: 0, options: ["ماکت و اسباب‌بازی (مینیاتور)", "فیلم ترسناک", "عکس مستند", "پرتره هنری"] },
+            { question: "در عمق میدان کم (Shallow DoF) چه اتفاقی می‌افتد؟", correct: 1, options: ["همه چیز واضح است", "فقط سوژه واضح و پس‌زمینه کاملا تار (بوکه) است", "همه چیز تار است", "فقط پس‌زمینه واضح است"] },
+            { question: "چرا از عمق میدان زیاد (Deep DoF) استفاده می‌کنیم؟", correct: 1, options: ["برای مخفی کردن پس‌زمینه", "برای داستان‌گویی با محیط، سوژه بخشی از دنیای بزرگتر است", "برای ایجاد بوکه", "برای صرفه‌جویی در نور"] },
+            { question: "قانون یک‌سوم (Rule of Thirds) چه حسی ایجاد می‌کند؟", correct: 1, options: ["تقارن کامل", "تعادل بصری و پویایی، طبیعی‌تر از کادربندی مرکزی", "آشفتگی و هرج و مرج", "انزوا"] },
+            { question: "کدام ترکیب‌بندی نظم مطلق و استایل وس اندرسون را القا می‌کند؟", correct: 2, options: ["Rule of Thirds", "Negative Space", "Symmetry (تقارن مرکزی)", "Leading Lines"] },
+            { question: "چرا قانون اعداد فرد (Rule of Odds) موثرتر از اعداد زوج است؟", correct: 1, options: ["چون ارزان‌تر است", "چون ذهن ناخودآگاه دسته‌های فرد را جذاب‌تر و پویاتر می‌بیند", "چون نور بهتری دارد", "چون سریع‌تر اجرا می‌شود"] },
+            { question: "تکنیک Leading Lines (خطوط هدایت‌گر) چه کاری انجام می‌دهد؟", correct: 1, options: ["سوژه را مخفی می‌کند", "چشم بیننده را به سمت سوژه هدایت و عمق ایجاد می‌کند", "رنگ‌ها را تغییر می‌دهد", "نور اضافه می‌کند"] },
+            { question: "تکنیک Frame within a Frame (قاب در قاب) چه حسی منتقل می‌کند؟", correct: 2, options: ["آزادی مطلق", "سردرگمی", "حس دزدکی نگاه کردن (Voyeurism) یا حفاظت", "شادی"] },
+            { question: "در تکنیک Layering (لایه‌بندی) چند سطح داریم و چرا مهم است؟", correct: 1, options: ["یک سطح، برای سادگی", "سه سطح (پیش‌زمینه تار، میان‌زمینه سوژه، پس‌زمینه) برای عمق سینمایی", "دو سطح فقط", "هفت سطح برای پیچیدگی"] },
+            { question: "فضای منفی (Negative Space) چه حس روان‌شناختی دارد؟", correct: 1, options: ["شلوغی و پرانرژی", "انزوا، سکوت، مینیمالیسم و نفس کشیدن چشم", "ترس و وحشت", "شادی و جشن"] },
+            { question: "کدام ترکیب سمی (Toxic) و غلط است؟", correct: 2, options: ["Rule of Thirds + Deep DoF", "Symmetry + Shallow DoF", "Negative Space + Symmetry (فضای خالی با تقارن مطلق منطقی نیست)", "Leading Lines + Layering"] },
+            { question: "برای نشان دادن سرعت افقی (ماشین، حیوان در حال دویدن) کدام تکنیک بهترین است؟", correct: 0, options: ["Panning Shot", "Tilt-Shift", "Symmetry", "Negative Space"] },
+            { question: "اگر بخواهیم سوژه را از محیط جدا کنیم و مزاحمت‌های پس‌زمینه را حذف کنیم، از چه تکنیکی استفاده می‌کنیم؟", correct: 1, options: ["Deep Depth of Field", "Shallow Depth of Field", "Fisheye Lens", "Leading Lines"] }
+        ];
+
+        let quizQuestions = [];
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        function getRandomQuestions() {
+            const shuffled = [...allQuizQuestions].sort(() => Math.random() - 0.5);
+            return shuffled.slice(0, 20);
+        }
+
+        function renderFlashcards() {
+            const container = document.getElementById('flashcard-container');
+            
+            container.innerHTML = flashcardsData.map((card, index) => `
+                <div class="flip-card h-96" data-index="${index}">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front" style="background: ${card.gradient};">
+                            <i class="fas ${card.icon} text-8xl mb-6"></i>
+                            <h3 class="text-2xl font-bold mb-3 text-center">${card.faTitle}</h3>
+                            <div class="mt-auto text-center">
+                                <p class="text-sm opacity-75">kazheeart</p>
+                            </div>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 class="text-xl font-bold mb-3 text-purple-700">${card.faTitle}</h3>
+                            <div class="bg-gray-200 p-2 rounded-lg mb-3">
+                                <p class="text-xs text-gray-600"><strong>Keywords:</strong> ${card.keywords}</p>
+                            </div>
+                            <p class="text-gray-700 mb-3 leading-relaxed"><strong>تعریف:</strong> ${card.text}</p>
+                            <p class="text-gray-700 mb-3 leading-relaxed"><strong>روان‌شناسی:</strong> ${card.psych}</p>
+                            <div class="try-box">
+                                <p class="text-sm font-semibold text-purple-700 mb-2">🎬 پرامپت پیشنهادی:</p>
+                                <p class="text-sm text-gray-700 leading-relaxed">${card.prompt}</p>
+                            </div>
+                            <div class="mt-4 text-center">
+                                <p class="text-sm text-gray-500">kazheeart</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            document.querySelectorAll('.flip-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    card.classList.toggle('flipped');
+                });
+            });
+        }
+
+        function renderQuestion() {
+            const question = quizQuestions[currentQuestion];
+            document.getElementById('quiz-question').textContent = question.question;
+            document.getElementById('quiz-progress').textContent = `سوال ${currentQuestion + 1} از 20`;
+            document.getElementById('quiz-score').textContent = `امتیاز: ${score}`;
+            
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = question.options.map((option, index) => `
+                <div class="quiz-option glassmorphism p-4 rounded-xl cursor-pointer border-2 border-transparent" data-index="${index}">
+                    <span class="font-semibold">${option}</span>
+                </div>
+            `).join('');
+
+            document.querySelectorAll('.quiz-option').forEach(option => {
+                option.addEventListener('click', () => {
+                    if (answered) return;
+                    
+                    answered = true;
+                    const selectedIndex = parseInt(option.dataset.index);
+                    
+                    if (selectedIndex === question.correct) {
+                        option.classList.add('correct');
+                        score++;
+                        document.getElementById('quiz-score').textContent = `امتیاز: ${score}`;
+                    } else {
+                        option.classList.add('incorrect');
+                        document.querySelector(`.quiz-option[data-index="${question.correct}"]`).classList.add('correct');
+                    }
+                    
+                    document.getElementById('next-question').classList.remove('hidden');
+                });
+            });
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            answered = false;
+            document.getElementById('next-question').classList.add('hidden');
+            
+            if (currentQuestion < quizQuestions.length) {
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+            document.getElementById('final-score').textContent = `${score} امتیاز`;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            answered = false;
+            quizQuestions = getRandomQuestions();
+            document.getElementById('quiz-container').classList.remove('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            renderQuestion();
+        }
+
+        async function onConfigChange(config) {
+            const mainTitle = config.main_title || defaultConfig.main_title;
+            const subtitle = config.subtitle || defaultConfig.subtitle;
+            const flashcardButton = config.flashcard_button || defaultConfig.flashcard_button;
+            const quizButton = config.quiz_button || defaultConfig.quiz_button;
+            const primaryColor = config.primary_color || defaultConfig.primary_color;
+            const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+            const backgroundColor = config.background_color || defaultConfig.background_color;
+            const textColor = config.text_color || defaultConfig.text_color;
+
+            document.getElementById('main-title').textContent = mainTitle;
+            document.getElementById('main-title').style.color = secondaryColor;
+            document.getElementById('subtitle').textContent = subtitle;
+            document.getElementById('flashcard-button-text').textContent = flashcardButton;
+            document.getElementById('quiz-button-text').textContent = quizButton;
+            
+            document.body.style.backgroundColor = backgroundColor;
+            document.body.style.color = textColor;
+
+            const gradientElements = document.querySelectorAll('.gradient-bg');
+            gradientElements.forEach(el => {
+                el.style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${secondaryColor} 100%)`;
+            });
+
+            renderFlashcards();
+        }
+
+        document.getElementById('flashcard-btn').addEventListener('click', () => {
+            document.getElementById('landing-page').classList.add('hidden');
+            document.getElementById('flashcards-page').classList.remove('hidden');
+        });
+
+        document.getElementById('quiz-btn').addEventListener('click', () => {
+            document.getElementById('landing-page').classList.add('hidden');
+            document.getElementById('quiz-page').classList.remove('hidden');
+            quizQuestions = getRandomQuestions();
+            renderQuestion();
+        });
+
+        document.getElementById('back-from-flashcards').addEventListener('click', () => {
+            document.getElementById('flashcards-page').classList.add('hidden');
+            document.getElementById('landing-page').classList.remove('hidden');
+        });
+
+        document.getElementById('back-from-quiz').addEventListener('click', () => {
+            document.getElementById('quiz-page').classList.add('hidden');
+            document.getElementById('landing-page').classList.remove('hidden');
+            currentQuestion = 0;
+            score = 0;
+            answered = false;
+            document.getElementById('quiz-container').classList.remove('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+        });
+
+        document.getElementById('next-question').addEventListener('click', nextQuestion);
+        document.getElementById('restart-quiz').addEventListener('click', restartQuiz);
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities: (config) => ({
+                    recolorables: [
+                        {
+                            get: () => config.background_color || defaultConfig.background_color,
+                            set: (value) => {
+                                config.background_color = value;
+                                window.elementSdk.setConfig({ background_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.surface_color || defaultConfig.surface_color,
+                            set: (value) => {
+                                config.surface_color = value;
+                                window.elementSdk.setConfig({ surface_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.text_color || defaultConfig.text_color,
+                            set: (value) => {
+                                config.text_color = value;
+                                window.elementSdk.setConfig({ text_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.primary_color || defaultConfig.primary_color,
+                            set: (value) => {
+                                config.primary_color = value;
+                                window.elementSdk.setConfig({ primary_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.secondary_color || defaultConfig.secondary_color,
+                            set: (value) => {
+                                config.secondary_color = value;
+                                window.elementSdk.setConfig({ secondary_color: value });
+                            }
+                        }
+                    ],
+                    borderables: [],
+                    fontEditable: undefined,
+                    fontSizeable: undefined
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ["main_title", config.main_title || defaultConfig.main_title],
+                    ["subtitle", config.subtitle || defaultConfig.subtitle],
+                    ["flashcard_button", config.flashcard_button || defaultConfig.flashcard_button],
+                    ["quiz_button", config.quiz_button || defaultConfig.quiz_button]
+                ])
+            });
+        }
+
+        renderFlashcards();
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b3099e1e16e1961',t:'MTc2NjU4NDU3Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
